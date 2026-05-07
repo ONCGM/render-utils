@@ -2,25 +2,40 @@
   "name": "render-utils",
   "version": "1.0.0",
   "description": "Blender render controller — Made by PAN (パン)",
+  "author": "PAN (パン)",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win --x64"
+    "build": "electron-builder --win portable --x64"
   },
   "engines": {
     "node": ">=20.19.0"
   },
-  "dependencies": {
-    "electron": "33.4.0"
-  },
   "devDependencies": {
-    "electron-builder": "^25.1.8"
+    "electron": "41.5.0",
+    "electron-builder": "^26.8.1"
   },
   "build": {
     "appId": "com.pan.render-utils",
     "productName": "Render Utils",
+    "copyright": "Made by PAN (パン)",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*"
+    ],
     "win": {
-      "target": "nsis"
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker",
+      "forceCodeSigning": false
+    },
+    "portable": {
+      "unpackDirName": "render-utils-pan"
     }
   }
 }
