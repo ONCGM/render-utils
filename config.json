@@ -1,0 +1,14 @@
+{
+  "blenderExe": "",
+  "blendFile": "",
+  "outputPath": "",
+  "logFile": "C:\\Users\\Pereira\\Desktop\\blender_render.log",
+  "cyclesDevice": "CUDA+CPU",
+  "renderMode": "single",
+  "frameSingle": "1",
+  "frameStart": "1",
+  "frameEnd": "250",
+  "threads": "0",
+  "disableAutoexec": true,
+  "cyclesPrintStats": true
+}

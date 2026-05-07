@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Render Utils — PAN (パン)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header id="header">
+    <div class="logo-area">
+      <!-- SVG Logo: render/3D themed -->
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Render Utils Logo">
+        <rect width="28" height="28" rx="4" fill="#5680C2" opacity="0.18"/>
+        <!-- Cube outline -->
+        <polygon points="14,4 24,9.5 24,18.5 14,24 4,18.5 4,9.5" stroke="#5680C2" stroke-width="1.5" fill="none"/>
+        <!-- Top face -->
+        <polygon points="14,4 24,9.5 14,15 4,9.5" fill="#5680C2" opacity="0.35"/>
+        <!-- Left face -->
+        <polygon points="4,9.5 14,15 14,24 4,18.5" fill="#5680C2" opacity="0.55"/>
+        <!-- Right face -->
+        <polygon points="24,9.5 14,15 14,24 24,18.5" fill="#5680C2" opacity="0.75"/>
+        <!-- Highlight dot -->
+        <circle cx="14" cy="9.5" r="1.5" fill="#8AAEE0"/>
+      </svg>
+      <div>
+        <div class="app-title">Render Utils</div>
+        <div class="app-sub">Made by PAN (パン)</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ───────────────────────────────────────────── -->
+  <div id="main-content">
+
+    <!-- ── Left Panel ──────────────────────────────────── -->
+    <div id="left-panel">
+      <div id="left-scroll">
+
+        <!-- ▶ SECTION: Blender -->
+        <div class="section" id="sec-blender">
+          <button class="section-header" data-section="sec-blender">
+            <span class="section-arrow">▾</span>Blender
+          </button>
+          <div class="section-body">
+            <div class="field">
+              <label>Blender Executable</label>
+              <div class="input-browse">
+                <input type="text" id="blender-exe"
+                  placeholder="C:\Program Files\Blender Foundation\Blender 5.1\blender.exe">
+                <button class="btn-browse" id="btn-browse-exe">Browse</button>
+                <button class="btn-browse" id="btn-detect-exe" title="Auto-detect Blender">Detect</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ▶ SECTION: Project -->
+        <div class="section" id="sec-project">
+          <button class="section-header" data-section="sec-project">
+            <span class="section-arrow">▾</span>Project
+          </button>
+          <div class="section-body">
+            <div class="field">
+              <label>Blend File</label>
+              <div class="input-browse">
+                <input type="text" id="blend-file" placeholder="C:\path\to\project.blend">
+                <button class="btn-browse" id="btn-browse-blend">Browse</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Output Path <span style="color:#555">(optional — defaults to .blend location)</span></label>
+              <div class="input-browse">
+                <input type="text" id="output-path" placeholder="Leave empty to use .blend folder">
+                <button class="btn-browse" id="btn-browse-output">Browse</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Log File</label>
+              <div class="input-browse">
+                <input type="text" id="log-file" placeholder="Desktop\blender_render.log">
+                <button class="btn-browse" id="btn-browse-log">Browse</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ▶ SECTION: Render -->
+        <div class="section" id="sec-render">
+          <button class="section-header" data-section="sec-render">
+            <span class="section-arrow">▾</span>Render
+          </button>
+          <div class="section-body">
+            <div class="fields-2col">
+              <div class="field">
+                <label>Cycles Device</label>
+                <select id="cycles-device">
+                  <option value="CPU">CPU</option>
+                  <option value="CUDA" selected>CUDA</option>
+                  <option value="CUDA+CPU">CUDA+CPU</option>
+                  <option value="OPTIX">OPTIX</option>
+                  <option value="HIP">HIP</option>
+                  <option value="METAL">METAL</option>
+                  <option value="ONEAPI">ONEAPI</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Render Mode</label>
+                <select id="render-mode">
+                  <option value="animation">Animation (-a)</option>
+                  <option value="single" selected>Single Frame (-f)</option>
+                  <option value="range">Frame Range (-s/-e)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Conditional: Single Frame -->
+            <div class="cond-field visible" id="field-single">
+              <label>Frame</label>
+              <input type="number" id="frame-single" value="1" min="0" style="width:100px">
+            </div>
+
+            <!-- Conditional: Frame Range -->
+            <div class="cond-field" id="field-range">
+              <div class="fields-2col">
+                <div class="field">
+                  <label>Start Frame</label>
+                  <input type="number" id="frame-start" value="1" min="0">
+                </div>
+                <div class="field">
+                  <label>End Frame</label>
+                  <input type="number" id="frame-end" value="250" min="0">
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Threads <span style="color:#555">(0 = auto)</span></label>
+              <input type="number" id="threads" value="0" min="0" max="512" style="width:100px">
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="disable-autoexec" checked>
+              <label for="disable-autoexec">Disable Autoexec (--disable-autoexec)</label>
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="cycles-print-stats">
+              <label for="cycles-print-stats">Print Cycles Stats (--cycles-print-stats)</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ▶ SECTION: Generated Command -->
+        <div class="section" id="sec-command">
+          <button class="section-header" data-section="sec-command">
+            <span class="section-arrow">▾</span>Generated Command
+          </button>
+          <div class="section-body">
+            <textarea id="command-preview" readonly rows="4" style="font-size:10.5px"></textarea>
+            <button class="btn btn-secondary" id="btn-copy-cmd" style="align-self:flex-start">
+              📋 Copy Command
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /left-scroll -->
+
+      <!-- ── Left Footer ──────────────────────────────── -->
+      <div id="left-footer">
+        <div class="action-row">
+          <button class="btn-render" id="btn-render">▶ Render</button>
+          <button class="btn-stop" id="btn-stop" disabled>■ Stop</button>
+          <div id="status-badge" class="idle">
+            <div class="status-dot" id="status-dot"></div>
+            <span id="status-text">Idle</span>
+          </div>
+        </div>
+        <div class="config-row">
+          <button class="btn btn-secondary" id="btn-save-cfg" style="flex:1">💾 Save Config</button>
+          <button class="btn btn-secondary" id="btn-load-cfg" style="flex:1">📂 Load Config</button>
+        </div>
+      </div>
+    </div><!-- /left-panel -->
+
+    <!-- ── Right Panel ─────────────────────────────────── -->
+    <div id="right-panel">
+      <div id="log-header">
+        <span id="log-title">Output Log</span>
+        <button class="btn btn-ghost" id="btn-clear-log" style="height:24px;font-size:11px">Clear</button>
+        <button class="btn btn-ghost" id="btn-save-log-btn" style="height:24px;font-size:11px">Save Log</button>
+        <button class="btn btn-ghost" id="btn-open-log-folder" style="height:24px;font-size:11px">Open Log Folder</button>
+        <div class="log-controls">
+          <input type="checkbox" id="autoscroll-check" checked style="accent-color: var(--accent); width:12px; height:12px; cursor:pointer">
+          <label for="autoscroll-check" style="font-size:11px; cursor:pointer; color: var(--text-muted)">Auto-scroll</label>
+        </div>
+      </div>
+
+      <div id="log-area">
+        <div id="log-empty">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="6" y="10" width="28" height="22" rx="2" stroke="#666" stroke-width="1.5"/>
+            <line x1="11" y1="16" x2="29" y2="16" stroke="#555" stroke-width="1.2"/>
+            <line x1="11" y1="20" x2="24" y2="20" stroke="#555" stroke-width="1.2"/>
+            <line x1="11" y1="24" x2="20" y2="24" stroke="#555" stroke-width="1.2"/>
+          </svg>
+          <p>No render output yet. Start a render to see logs here.</p>
+        </div>
+      </div>
+
+      <div id="log-footer">
+        <div class="footer-stat">
+          <span>Frame:</span>
+          <span id="footer-frame" style="color: var(--text)">—</span>
+        </div>
+        <div class="footer-stat">
+          <span>Elapsed:</span>
+          <span id="footer-elapsed" style="color: var(--text)">0s</span>
+        </div>
+        <div class="footer-stat">
+          <span>Status:</span>
+          <span id="footer-status" style="color: var(--text-muted)">Idle</span>
+        </div>
+        <div class="footer-stat" style="margin-left:auto">
+          <span id="footer-lines" style="color: #555">0 lines</span>
+        </div>
+      </div>
+    </div><!-- /right-panel -->
+
+  </div><!-- /main-content -->
+</div><!-- /app -->
+
+<script src="./renderer.js"></script>
+</body>
+</html>
