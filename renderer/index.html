@@ -15,18 +15,12 @@
   <!-- ── Header ─────────────────────────────────────────── -->
   <header id="header">
     <div class="logo-area">
-      <!-- SVG Logo: render/3D themed -->
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Render Utils Logo">
         <rect width="28" height="28" rx="4" fill="#5680C2" opacity="0.18"/>
-        <!-- Cube outline -->
         <polygon points="14,4 24,9.5 24,18.5 14,24 4,18.5 4,9.5" stroke="#5680C2" stroke-width="1.5" fill="none"/>
-        <!-- Top face -->
         <polygon points="14,4 24,9.5 14,15 4,9.5" fill="#5680C2" opacity="0.35"/>
-        <!-- Left face -->
         <polygon points="4,9.5 14,15 14,24 4,18.5" fill="#5680C2" opacity="0.55"/>
-        <!-- Right face -->
         <polygon points="24,9.5 14,15 14,24 24,18.5" fill="#5680C2" opacity="0.75"/>
-        <!-- Highlight dot -->
         <circle cx="14" cy="9.5" r="1.5" fill="#8AAEE0"/>
       </svg>
       <div>
@@ -75,14 +69,14 @@
               </div>
             </div>
             <div class="field">
-              <label>Output Path <span style="color:#555">(optional — defaults to .blend location)</span></label>
+              <label>Output Path <span style="color:#555">(optional)</span></label>
               <div class="input-browse">
                 <input type="text" id="output-path" placeholder="Leave empty to use .blend folder">
                 <button class="btn-browse" id="btn-browse-output">Browse</button>
               </div>
             </div>
             <div class="field">
-              <label>Log File</label>
+              <label>Log File <span style="color:#555">(base name — date/time appended automatically)</span></label>
               <div class="input-browse">
                 <input type="text" id="log-file" placeholder="Desktop\blender_render.log">
                 <button class="btn-browse" id="btn-browse-log">Browse</button>
@@ -120,13 +114,11 @@
               </div>
             </div>
 
-            <!-- Conditional: Single Frame -->
             <div class="cond-field visible" id="field-single">
               <label>Frame</label>
               <input type="number" id="frame-single" value="1" min="0" style="width:100px">
             </div>
 
-            <!-- Conditional: Frame Range -->
             <div class="cond-field" id="field-range">
               <div class="fields-2col">
                 <div class="field">
@@ -175,7 +167,7 @@
       <div id="left-footer">
         <div class="action-row">
           <button class="btn-render" id="btn-render">▶ Render</button>
-          <button class="btn-stop" id="btn-stop" disabled>■ Stop</button>
+          <button class="btn-stop"   id="btn-stop" disabled>■ Stop</button>
           <div id="status-badge" class="idle">
             <div class="status-dot" id="status-dot"></div>
             <span id="status-text">Idle</span>
@@ -190,17 +182,57 @@
 
     <!-- ── Right Panel ─────────────────────────────────── -->
     <div id="right-panel">
+
+      <!-- Log header -->
       <div id="log-header">
         <span id="log-title">Output Log</span>
-        <button class="btn btn-ghost" id="btn-clear-log" style="height:24px;font-size:11px">Clear</button>
-        <button class="btn btn-ghost" id="btn-save-log-btn" style="height:24px;font-size:11px">Save Log</button>
-        <button class="btn btn-ghost" id="btn-open-log-folder" style="height:24px;font-size:11px">Open Log Folder</button>
+        <button class="btn btn-ghost" id="btn-clear-log"      style="height:24px;font-size:11px">Clear</button>
+        <button class="btn btn-ghost" id="btn-open-log-file"  style="height:24px;font-size:11px">Open Log File</button>
         <div class="log-controls">
-          <input type="checkbox" id="autoscroll-check" checked style="accent-color: var(--accent); width:12px; height:12px; cursor:pointer">
-          <label for="autoscroll-check" style="font-size:11px; cursor:pointer; color: var(--text-muted)">Auto-scroll</label>
+          <input type="checkbox" id="autoscroll-check" checked style="accent-color:var(--accent);width:12px;height:12px;cursor:pointer">
+          <label for="autoscroll-check" style="font-size:11px;cursor:pointer;color:var(--text-muted)">Auto-scroll</label>
         </div>
       </div>
 
+      <!-- Stats bar -->
+      <div id="stats-bar">
+        <div class="stat-item">
+          <span class="stat-label">Frame</span>
+          <span class="stat-value" id="stat-frame">—</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <span class="stat-label">Sample</span>
+          <span class="stat-value" id="stat-sample">—</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <span class="stat-label">Tiles</span>
+          <span class="stat-value" id="stat-tiles">—</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <span class="stat-label">Memory</span>
+          <span class="stat-value" id="stat-mem">—</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <span class="stat-label">Remaining</span>
+          <span class="stat-value" id="stat-remaining">—</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <span class="stat-label">Frame Time</span>
+          <span class="stat-value" id="stat-frametime">—</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <span class="stat-label">Engine</span>
+          <span class="stat-value" id="stat-engine">—</span>
+        </div>
+      </div>
+
+      <!-- Log area -->
       <div id="log-area">
         <div id="log-empty">
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
@@ -213,25 +245,25 @@
         </div>
       </div>
 
+      <!-- Log footer -->
       <div id="log-footer">
         <div class="footer-stat">
-          <span>Frame:</span>
-          <span id="footer-frame" style="color: var(--text)">—</span>
-        </div>
-        <div class="footer-stat">
           <span>Elapsed:</span>
-          <span id="footer-elapsed" style="color: var(--text)">0s</span>
+          <span id="footer-elapsed" style="color:var(--text)">0s</span>
         </div>
         <div class="footer-stat">
           <span>Status:</span>
-          <span id="footer-status" style="color: var(--text-muted)">Idle</span>
+          <span id="footer-status" style="color:var(--text-muted)">Idle</span>
         </div>
         <div class="footer-stat" style="margin-left:auto">
-          <span id="footer-lines" style="color: #555">0 lines</span>
+          <span id="footer-lines" style="color:#555">0 lines</span>
+        </div>
+        <div class="footer-stat">
+          <span id="footer-logpath" style="color:#444;font-size:10px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
         </div>
       </div>
-    </div><!-- /right-panel -->
 
+    </div><!-- /right-panel -->
   </div><!-- /main-content -->
 </div><!-- /app -->
 

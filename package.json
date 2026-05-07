@@ -10,29 +10,17 @@
   "engines": {
     "node": ">=20.19.0"
   },
+  "dependencies": {
+    "electron": "33.4.0"
+  },
   "devDependencies": {
-    "electron-builder": "^26.8.1"
+    "electron-builder": "^25.1.8"
   },
   "build": {
     "appId": "com.pan.render-utils",
     "productName": "Render Utils",
-    "files": [
-      "main.js",
-      "preload.js",
-      "renderer/**/*",
-      "node_modules/**/*"
-    ],
     "win": {
-      "target": [
-        {
-          "target": "portable",
-          "arch": ["x64"]
-        }
-      ],
-      "requestedExecutionLevel": "asInvoker"
-    },
-    "portable": {
-      "unpackDirName": "render-utils-pan"
+      "target": "nsis"
     }
   }
 }
