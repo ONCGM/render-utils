@@ -1,4 +1,4 @@
-# Render Utils — Made by PAN (パン)
+# Render Utils — Made by ONCGM
 
 Blender render controller desktop app for Windows.  
 Built with Electron 33 + Node.js 20 + pure HTML/CSS/JS.
